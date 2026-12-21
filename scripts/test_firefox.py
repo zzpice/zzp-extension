@@ -91,7 +91,7 @@ def main():
             command("/url", {"url": override})
             assert command("/url") == extension_url
             assert script("return document.title.includes('Nook') && document.querySelector('time').textContent.length > 0")
-            assert script("return document.querySelector('.login').href") == HOME + 'me/'
+            assert script("return document.querySelector('.login').href") == HOME + 'me/login'
             assert script("return document.querySelector('.all').href") == HOME
             assert script("return [...document.querySelectorAll('.pins a')].map(a=>a.hostname)") == [
                 "www.youtube.com", "www.bilibili.com", "x.com", "www.ibkr.com.cn",

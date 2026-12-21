@@ -58,7 +58,7 @@ assert.deepEqual(manifest.icons, {
   96: "brand/nook.svg",
 });
 const entry = await readFile(root + "/newtab.html", "utf8");
-assert(entry.includes('href="https://zzp.moe/me/"'));
+assert(entry.includes('href="https://zzp.moe/me/login"'));
 assert(
   !/<(?:iframe|object|embed)|http-equiv="refresh"|src="(?:https?:)?\/\//i.test(
     entry,
