@@ -2,11 +2,13 @@ import { defineConfig } from "wxt";
 import release from "./release-config.json";
 export default defineConfig({
   manifestVersion: 3,
+  vite: () => ({ build: { modulePreload: false } }),
   manifest: {
-    name: "Zzp Home",
-    description: "Firefox 新标签页打开 Zzp Home，支持签名自动更新。",
+    name: "一隅 Nook",
+    description:
+      "在 Firefox 新标签页打开一隅的公开首页。登录后可查看私人收藏。",
     homepage_url: "https://github.com/zzpice/zzp-extension",
-    icons: { 48: "brand/icon-48.png", 96: "brand/icon-96.png" },
+    icons: { 48: "brand/nook.svg", 96: "brand/nook.svg" },
     incognito: "not_allowed",
     browser_specific_settings: {
       gecko: {
@@ -18,7 +20,7 @@ export default defineConfig({
     },
     content_security_policy: {
       extension_pages:
-        "default-src 'none'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
+        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
     },
   },
 });

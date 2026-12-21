@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light dark;
+  background: light-dark(#fafafa, #101011);
+  color: light-dark(#161618, #f5f5f6);
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+main {
+  padding: 24px;
+  text-align: center;
+}
+main:has(p[hidden]) {
+  animation: reveal 0s 1.2s backwards;
+}
+@keyframes reveal {
+  from {
+    visibility: hidden;
+  }
+}
+img {
+  display: block;
+  margin: 0 auto 20px;
+}
+a {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 2em;
+  color: light-dark(#fafafa, #101011);
+  background: light-dark(#161618, #f5f5f6);
+  text-decoration: none;
+}

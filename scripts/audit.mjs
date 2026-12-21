@@ -51,14 +51,29 @@ async function scan(dir) {
   }
 }
 await scan(root);
+assert.equal(files.length, 5);
+assert.equal(manifest.incognito, "not_allowed");
+assert.deepEqual(manifest.icons, {
+  48: "brand/nook.svg",
+  96: "brand/nook.svg",
+});
+const entry = await readFile(root + "/newtab.html", "utf8");
+assert.match(entry, /<a href="https:\/\/zzp\.moe\/">/);
+assert.match(entry, /name="color-scheme" content="light dark"/);
+assert.match(entry, /href="\/launch\.css"/);
+const chunk = files.find((file) => file.endsWith(".js"));
+assert(chunk);
+const js = await readFile(root + "/" + chunk, "utf8");
+assert.deepEqual(js.match(/https?:[^"'`\s]+/g), ["https://zzp.moe/"]);
+assert(!/fetch\(|XMLHttpRequest|\.storage\b|\.cookie\b/.test(js));
 assert(
   files.every((file) =>
-    /^(?:manifest\.json|newtab\.html|chunks\/newtab-[\w-]+\.js|brand\/icon-(?:48|96)\.png)$/.test(
+    /^(?:manifest\.json|newtab\.html|chunks\/newtab-[\w-]+\.js|brand\/nook\.svg|launch\.css)$/.test(
       file,
     ),
   ),
   files,
 );
 console.log(
-  "Package audit passed: new tab and native signed updates only; no API permissions, background, content scripts, or copied Home resources.",
+  "Package audit passed: new tab and native signed updates only; no API permissions, background, content scripts, or copied site pages.",
 );

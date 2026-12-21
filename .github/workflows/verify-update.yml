@@ -2,18 +2,14 @@ name: Verify signed Firefox update
 on:
   workflow_dispatch:
     inputs:
-      previous_run:
-        description: Successful signing workflow run containing the older signed XPI
-        required: true
       previous_version:
-        description: Version in that signed artifact
+        description: Older version published on GitHub Releases
         required: true
       expected_version:
         description: Version currently served by the production HTTPS update manifest
         required: true
 permissions:
   contents: read
-  actions: read
 jobs:
   update:
     strategy:
@@ -23,7 +19,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       GH_TOKEN: ${{ github.token }}
-      PREVIOUS_RUN: ${{ inputs.previous_run }}
       PREVIOUS_VERSION: ${{ inputs.previous_version }}
       EXPECTED_UPDATE_VERSION: ${{ inputs.expected_version }}
     defaults:
@@ -38,10 +33,9 @@ jobs:
           spec = importlib.util.spec_from_file_location("release", "scripts/prepare_release.py")
           release = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(release)
-          assert os.environ["PREVIOUS_RUN"].isdigit()
           assert release.version_parts(os.environ["PREVIOUS_VERSION"]) < release.version_parts(os.environ["EXPECTED_UPDATE_VERSION"])
           PY
-          gh run download "$PREVIOUS_RUN" --repo "$GITHUB_REPOSITORY" --name "signed-firefox-$PREVIOUS_VERSION" --dir artifacts/previous
+          gh release download "v$PREVIOUS_VERSION" --repo "$GITHUB_REPOSITORY" --pattern "zzp-home-$PREVIOUS_VERSION.xpi" --dir artifacts/previous
           python - <<'PY'
           import os
           from pathlib import Path

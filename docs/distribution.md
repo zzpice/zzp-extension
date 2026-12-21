@@ -28,7 +28,7 @@
 - Mac、Windows 各用独立测试配置文件安装旧签名 XPI，检查更新，确认新版 ID、版本、签名、启用状态与新标签页正常。将下载地址或 hash 改为无效的**测试 feed**，确认旧版仍可用；不得用生产 feed 试错。
 - 自动化覆盖包结构、版本递增、签名标记、精确 hash 与受测 manifest 一致性；只有实际 Mozilla 签名及两版本升级成功后，才能记录为正式升级验证。结构测试不会假称密码学签名验证，真正验证由 Firefox 完成。
 
-`Verify signed Firefox update` 手动工作流在 Linux、Mac、Windows 的独立配置文件中安装较旧的真实签名产物，使用已安装扩展的 `update_url` 发现并安装当前版本，同时检查 Mozilla 签名、启用状态和新标签页打开现有 Home。输入旧签名工作流 run ID、旧版本与当前 feed 版本。另以同一 HTTPS 安装包和错误 hash 测试原生下载器拒绝安装、旧版保持启用；不修改生产清单。源码烟雾测试仍使用临时安装，不把它当作正式升级验证。
+`Verify signed Firefox update` 手动工作流在 Linux、Mac、Windows 的独立配置文件中安装较旧的真实签名产物，使用已安装扩展的 `update_url` 发现并安装当前版本，同时检查 Mozilla 签名、启用状态和新标签页打开一隅。输入旧版本与当前 feed 版本。旧包从对应 GitHub Release 下载，无需已过期的 Actions 产物。另以同一 HTTPS 安装包和错误 hash 测试原生下载器拒绝安装、旧版保持启用；不修改生产清单。源码烟雾测试仍使用临时安装，不把它当作正式升级验证。
 
 ## 将来上架
 

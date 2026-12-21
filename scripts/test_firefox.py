@@ -1,5 +1,4 @@
 """Verify the Firefox new-tab override and native signed updates in a disposable profile."""
-import base64
 import json
 import os
 from pathlib import Path
@@ -73,6 +72,7 @@ def main():
             ids = json.loads(script('return Services.prefs.getStringPref("extensions.webextensions.uuids")'))
             extension_url = "moz-extension://" + ids[ID] + "/newtab.html"
             if expected:
+                assert initial["version"] == os.environ.get("PREVIOUS_VERSION", initial["version"])
                 config = json.loads(Path("release-config.json").read_text())
                 with urllib.request.urlopen(config["updateUrl"], timeout=60) as response:
                     update = json.load(response)["addons"][ID]["updates"][0]
@@ -89,15 +89,27 @@ def main():
             assert override == extension_url, override
             command("/moz/context", {"context": "content"})
             command("/url", {"url": override})
+            ready = """return document.title.includes('Nook') &&
+                !!document.querySelector('form input[aria-label="搜索"]') &&
+                !!document.querySelector('button[aria-label="执行搜索"]') &&
+                [...document.querySelectorAll('button')].some(b => b.textContent.trim() === '登录');"""
             for _ in range(200):
-                if command("/url").startswith(HOME) and script('return !!document.querySelector("#global-search")'):
+                if command("/url") == HOME and script(ready):
                     break
                 time.sleep(0.1)
-            assert command("/url") == HOME
-            assert script('return !!document.querySelector("#global-search")'), "Existing Home did not load"
-            assert "Zzp" in script("return document.title")
-            (output / "firefox-smoke.png").write_bytes(base64.b64decode(command("/screenshot")))
-            print("Native Firefox new tab passed:", capabilities["capabilities"]["browserVersion"], "registered override opens existing Home")
+            assert command("/url") == HOME, "Expected the public Nook homepage"
+            assert script(ready), "Nook search or sign-in button missing"
+            assert script("return !document.querySelector('button[aria-label=添加收藏]')")
+            # Test filtering without submitting a search or following any bookmark.
+            first = script("return document.querySelector('.pins a .caption')?.textContent")
+            if first:
+                element = command("/element", {"using": "css selector", "value": "input[aria-label=搜索]"})
+                field = element["element-6066-11e4-a52e-4f735466cecf"]
+                command("/element/" + field + "/value", {"text": first})
+                assert script("return !!document.querySelector('.bookmarks a')"), "No bookmark result"
+                command("/element/" + field + "/value", {"text": "\ue00c"})
+                assert script("return !!document.querySelector('.pins a')"), "Escape did not clear the search"
+            print("Native Firefox new tab passed:", capabilities["capabilities"]["browserVersion"], "public Nook, search and sign-in entry")
         finally:
             if session:
                 try:

@@ -94,5 +94,5 @@ jobs:
       - name: Create draft release with all assets, then switch latest atomically
         if: inputs.publish
         run: |
-          gh release create "v$RELEASE_VERSION" --target "$GITHUB_SHA" --draft --title "Zzp Home $RELEASE_VERSION" --notes-file docs/release-notes.md artifacts/release/* artifacts/source.zip
+          gh release create "v$RELEASE_VERSION" --target "$GITHUB_SHA" --draft --title "一隅 Nook $RELEASE_VERSION" --notes-file docs/release-notes.md artifacts/release/* artifacts/source.zip
           gh release edit "v$RELEASE_VERSION" --draft=false --latest

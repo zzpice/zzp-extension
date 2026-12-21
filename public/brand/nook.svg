@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="spine" x2="0" y2="1">
+      <stop stop-color="#7f9bff"/><stop offset="1" stop-color="#3756d6"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="9" width="8" height="24" rx="3.3" fill="#7698ff"/>
+  <rect x="11" y="3" width="8" height="30" rx="3.3" fill="url(#spine)"/>
+  <rect x="26.5" y="7" width="8" height="26" rx="3.3" transform="rotate(-16 30.5 33)" fill="#4b67ed"/>
+  <path d="m28.5 27 3.4-1" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/>
+</svg>
