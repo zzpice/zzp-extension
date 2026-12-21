@@ -6,8 +6,9 @@ export default defineConfig({
   manifest: {
     name: "一隅 Nook",
     description:
-      "在 Firefox 新标签页打开一隅的公开首页。登录后可查看私人收藏。",
+      "在本地新标签页显示一隅的八个常用入口。提交搜索时使用 Firefox 默认搜索引擎。",
     homepage_url: "https://github.com/zzpice/zzp-extension",
+    permissions: ["search"],
     icons: { 48: "brand/nook.svg", 96: "brand/nook.svg" },
     incognito: "not_allowed",
     browser_specific_settings: {

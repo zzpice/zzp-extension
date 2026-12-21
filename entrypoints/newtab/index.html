@@ -5,14 +5,77 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="x-dns-prefetch-control" content="off" />
     <title>一隅 · Nook</title>
     <link rel="stylesheet" href="/launch.css" />
   </head>
   <body>
+    <header>
+      <a class="brand" href="https://zzp.moe/"
+        ><img src="/brand/nook.svg" width="28" height="28" alt="" />一隅</a
+      >
+      <button id="tone" aria-label="切换主题">
+        <svg class="moon" viewBox="0 0 24 24">
+          <path d="M20.6 14a9 9 0 0 1-10.6-10.6A9 9 0 1 0 20.6 14Z" />
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+          />
+        </svg>
+      </button>
+      <a class="login" href="https://zzp.moe/me/">登录</a>
+    </header>
     <main>
-      <img src="/brand/nook.svg" width="38" height="38" alt="" />
-      <p hidden>当前离线，联网后会自动打开首页。</p>
-      <a href="https://zzp.moe/">打开一隅</a>
+      <div>
+        <h1>你好</h1>
+        <time></time>
+      </div>
+      <form role="search">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10.6" cy="10.6" r="7.5" />
+          <path d="m16 16 5 5" />
+        </svg>
+        <input
+          aria-label="搜索"
+          placeholder="搜索网页或常用网站"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="2048"
+        />
+        <button aria-label="执行搜索" title="使用 Firefox 默认搜索引擎">
+          <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></svg>
+        </button>
+      </form>
+      <p role="alert" hidden>未能启动搜索，请使用 Firefox 地址栏。</p>
+      <nav class="pins" aria-label="常用网站">
+        <a href="https://www.youtube.com/"
+          ><img src="/pins/youtube.png" alt="" />YouTube</a
+        >
+        <a href="https://www.bilibili.com/"
+          ><img src="/pins/bilibili.png" alt="" />bilibili</a
+        >
+        <a href="https://x.com/"><img src="/pins/x.png" alt="" />X</a>
+        <a href="https://www.ibkr.com.cn/sso/Login?RL=1&amp;locale=zh_CN"
+          ><img src="/pins/ibkr.png" alt="" />IBKR</a
+        >
+        <a href="https://music.youtube.com/"
+          ><img src="/pins/youtube-music.png" alt="" />YouTube Music</a
+        >
+        <a href="https://music.apple.com/"
+          ><img src="/pins/apple-music.png" alt="" />Apple Music</a
+        >
+        <a href="https://spotify.com/"
+          ><img src="/pins/spotify.png" alt="" />Spotify</a
+        >
+        <a href="https://dash.cloudflare.com/"
+          ><img src="/pins/cloudflare.png" alt="" />Cloudflare</a
+        >
+      </nav>
+      <a class="all" href="https://zzp.moe/"
+        >全部收藏<svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></svg
+      ></a>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>

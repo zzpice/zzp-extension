@@ -89,27 +89,26 @@ def main():
             assert override == extension_url, override
             command("/moz/context", {"context": "content"})
             command("/url", {"url": override})
-            ready = """return document.title.includes('Nook') &&
-                !!document.querySelector('form input[aria-label="搜索"]') &&
-                !!document.querySelector('button[aria-label="执行搜索"]') &&
-                [...document.querySelectorAll('button')].some(b => b.textContent.trim() === '登录');"""
-            for _ in range(200):
-                if command("/url") == HOME and script(ready):
-                    break
-                time.sleep(0.1)
-            assert command("/url") == HOME, "Expected the public Nook homepage"
-            assert script(ready), "Nook search or sign-in button missing"
-            assert script("return !document.querySelector('button[aria-label=添加收藏]')")
-            # Test filtering without submitting a search or following any bookmark.
-            first = script("return document.querySelector('.pins a .caption')?.textContent")
-            if first:
-                element = command("/element", {"using": "css selector", "value": "input[aria-label=搜索]"})
-                field = element["element-6066-11e4-a52e-4f735466cecf"]
-                command("/element/" + field + "/value", {"text": first})
-                assert script("return !!document.querySelector('.bookmarks a')"), "No bookmark result"
-                command("/element/" + field + "/value", {"text": "\ue00c"})
-                assert script("return !!document.querySelector('.pins a')"), "Escape did not clear the search"
-            print("Native Firefox new tab passed:", capabilities["capabilities"]["browserVersion"], "public Nook, search and sign-in entry")
+            assert command("/url") == extension_url
+            assert script("return document.title.includes('Nook') && document.querySelector('time').textContent.length > 0")
+            assert script("return document.querySelector('.login').href") == HOME + 'me/'
+            assert script("return document.querySelector('.all').href") == HOME
+            assert script("return [...document.querySelectorAll('.pins a')].map(a=>a.hostname)") == [
+                "www.youtube.com", "www.bilibili.com", "x.com", "www.ibkr.com.cn",
+                "music.youtube.com", "music.apple.com", "spotify.com", "dash.cloudflare.com"]
+            assert script("return [...document.images].every(i=>i.naturalWidth && i.src.startsWith('moz-extension:'))")
+            assert script("return performance.getEntriesByType('resource').every(r=>!r.name.startsWith('http'))")
+            tone = script("return document.documentElement.dataset.tone")
+            assert script("document.querySelector('#tone').click();return document.documentElement.dataset.tone") != tone
+            command("/refresh", {})
+            assert script("return document.documentElement.dataset.tone") != tone
+            field = command("/element", {"using": "css selector", "value": "input"})["element-6066-11e4-a52e-4f735466cecf"]
+            command("/element/" + field + "/value", {"text": "music"})
+            assert script("return document.querySelectorAll('.pins a:not([hidden])').length") == 2
+            command("/element/" + field + "/value", {"text": "\ue00c"})
+            assert script("return document.querySelectorAll('.pins a:not([hidden])').length") == 8
+            assert command("/url") == extension_url
+            print("Native Firefox local new tab passed:", capabilities["capabilities"]["browserVersion"], "eight public pins, filter, Esc, theme, login, no remote resources")
         finally:
             if session:
                 try:

@@ -1,38 +1,227 @@
+* {
+  box-sizing: border-box;
+}
 :root {
   color-scheme: light dark;
-  background: light-dark(#fafafa, #101011);
-  color: light-dark(#161618, #f5f5f6);
+  --bg: light-dark(#fafafb, #101011);
+  --paper: light-dark(white, #1b1b1d);
+  --fg: light-dark(#161618, #f5f5f6);
+  --muted: light-dark(#68686e, #aaaab0);
+  --line: light-dark(#14141814, #ffffff18);
+  --shadow: 0 2px 10px #16162406, 0 1px 2px #16162403;
+  background: var(--bg);
+  color: var(--fg);
   font:
-    16px/1.6 system-ui,
+    16px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
     sans-serif;
 }
+[data-tone="light"] {
+  color-scheme: light;
+}
+[data-tone="dark"] {
+  color-scheme: dark;
+}
+[data-tone="dark"] .moon,
+:root:not([data-tone="dark"]) .sun,
+[hidden],
+.pins:not(:has(a:not([hidden]))) {
+  display: none !important;
+}
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
+  margin: auto;
+  max-width: 1220px;
+  padding: clamp(16px, 3vw, 36px);
+}
+header,
+a,
+button,
+form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  justify-content: center;
+  border-radius: 30px;
+  cursor: pointer;
+}
+input,
+button {
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+header {
+  min-height: 44px;
+}
+.brand {
+  margin-right: auto;
+  font-size: 20px;
+  font-weight: 600;
+}
+header button,
+.login,
+form {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.login {
+  padding: 0 21px;
+  height: 44px;
+  font-size: 15px;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
 }
 main {
-  padding: 24px;
+  max-width: 868px;
+  margin: clamp(36px, 15svh, 180px) auto 32px;
   text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
 }
-main:has(p[hidden]) {
-  animation: reveal 0s 1.2s backwards;
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 510;
+  letter-spacing: -0.025em;
 }
-@keyframes reveal {
-  from {
-    visibility: hidden;
+time,
+.all,
+p {
+  color: var(--muted);
+  font-size: 15px;
+}
+form {
+  width: min(100%, 670px);
+  border-radius: 40px;
+  padding: 8px 9px 8px 22px;
+  gap: 15px;
+  margin: 2px auto 8px;
+  box-shadow:
+    0 3px 18px #00000006,
+    0 1px 3px #00000005;
+}
+form > svg,
+input::placeholder {
+  color: var(--muted);
+}
+input {
+  flex: auto;
+  font-size: 17px;
+  min-width: 0;
+  outline: none;
+}
+form button {
+  background: var(--fg);
+  color: var(--bg);
+  height: 42px;
+  width: 42px;
+}
+form:focus-within {
+  border-color: color-mix(in srgb, var(--fg) 30%, transparent);
+}
+.pins {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 24px 6px;
+}
+.pins a {
+  flex-direction: column;
+  justify-content: flex-start;
+  font-size: 14px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  border-radius: 18px;
+}
+.pins img {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow);
+}
+.all {
+  justify-self: center;
+  min-height: 44px;
+  padding: 0 12px;
+  gap: 6px;
+}
+.all svg {
+  width: 16px;
+}
+.all:hover {
+  color: var(--fg);
+}
+:focus-visible:not(input) {
+  outline: 2px solid #5986ea;
+  outline-offset: 4px;
+}
+@media (max-width: 906px) {
+  .pins {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 480px;
+    width: 100%;
+    margin: auto;
+  }
+  main {
+    margin-top: clamp(26px, 9svh, 100px);
   }
 }
-img {
-  display: block;
-  margin: 0 auto 20px;
+@media (max-width: 420px) {
+  form {
+    gap: 10px;
+    padding-left: 15px;
+  }
+  input {
+    font-size: 15px;
+  }
+  .pins a {
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 18px;
+  }
 }
-a {
-  display: inline-block;
-  padding: 10px 22px;
-  border-radius: 2em;
-  color: light-dark(#fafafa, #101011);
-  background: light-dark(#161618, #f5f5f6);
-  text-decoration: none;
+@media (prefers-reduced-motion: no-preference) {
+  .pins img,
+  button,
+  .login {
+    transition: transform 0.16s ease;
+  }
+  .pins a:hover img,
+  header button:hover,
+  .login:hover {
+    transform: translateY(-2px);
+  }
+  .pins a:active img,
+  button:active {
+    transform: scale(0.96);
+  }
 }

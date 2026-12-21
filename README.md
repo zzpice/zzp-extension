@@ -1,12 +1,10 @@
 # 一隅 Nook for Firefox
 
-只做两件事：Firefox 新标签页打开[一隅 Nook](https://zzp.moe/)，通过 Firefox 自带更新器自动升级扩展。支持 Mac 与 Windows 桌面 Firefox 142+。
+新标签页直接显示随扩展安装的八个常用网站、问候和日期。页面默认跟随 Firefox 明暗偏好，也能在右上角切换。支持桌面 Firefox 142+。
 
-新标签页直接进入 `https://zzp.moe/`。默认进入公开首页。点击「登录」后进入私人收藏。搜索、主题、图标与数据同步由一隅网站提供。扩展不更改默认搜索引擎。
+输入时在本地筛选八个入口，按 ↓ 选择第一个匹配项，按 Esc 清空。提交搜索使用 Firefox 默认搜索引擎。点击「全部收藏」打开[一隅公开首页](https://zzp.moe/)，在网站展开完整列表。点击「登录」进入个人页，身份验证由网站负责。
 
-启动背景跟随浏览器明暗偏好。打开时如果 Firefox 报告离线，页面会显示手动链接。停留在此页时，恢复联网后自动重试。扩展不缓存收藏。
-
-WXT + Firefox Manifest V3 + TypeScript + Vite。只有一个跳转入口；没有运行时框架、后台脚本、内容脚本、工具栏按钮、快捷键、API 权限或主机权限。
+常用网站来自打包时的公开收藏，随扩展版本更新。网站上的改动不会立即同步到新标签页。扩展没有后台脚本或主机权限。
 
 ## 安装与更新
 
@@ -34,7 +32,7 @@ pnpm zip
 
 临时调试：Firefox `about:debugging` →「此 Firefox」→「临时载入附加组件」→ 选择 `.output/firefox-mv3/manifest.json`。临时安装不验证正式签名和自动更新，重启后移除。
 
-原生测试需要 Mozilla Firefox 与 geckodriver，设置 `FIREFOX_BINARY`、`GECKODRIVER_BINARY` 后运行 `python3 scripts/test_firefox.py`。它使用独立临时配置文件，检查浏览器注册的新标签页实际打开一隅，检查登录入口和收藏搜索。CI 在 Linux、Mac、Windows 执行检查。
+原生测试需要 Mozilla Firefox 与 geckodriver，设置 `FIREFOX_BINARY`、`GECKODRIVER_BINARY` 后运行 `python3 scripts/test_firefox.py`。它使用独立临时配置文件，检查浏览器注册的新标签页实际显示本地页面，检查八个入口、筛选、主题和登录链接。CI 在 Linux、Mac、Windows 执行检查。
 
 代码推送只触发检查。签名和分发由 main 的手动工作流执行；正式升级另外使用真实旧签名包验证。
 
