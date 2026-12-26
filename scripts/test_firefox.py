@@ -91,7 +91,8 @@ def main():
             command("/url", {"url": override})
             assert command("/url") == extension_url
             assert script("return document.title.includes('Nook') && document.querySelector('time').textContent.length > 0")
-            assert script("return document.querySelector('.login').href") == HOME + 'me/login'
+            assert script("return document.querySelector('.brand').href") == HOME
+            assert script("return !document.querySelector('.login')")
             assert script("return document.querySelector('.all').href") == HOME
             assert script("return [...document.querySelectorAll('.pins a')].map(a=>a.hostname)") == [
                 "www.youtube.com", "www.bilibili.com", "x.com", "www.ibkr.com.cn",
@@ -105,10 +106,24 @@ def main():
             field = command("/element", {"using": "css selector", "value": "input"})["element-6066-11e4-a52e-4f735466cecf"]
             command("/element/" + field + "/value", {"text": "music"})
             assert script("return document.querySelectorAll('.pins a:not([hidden])').length") == 2
-            command("/element/" + field + "/value", {"text": "\ue00c"})
+            def press(key):
+                command("/actions", {"actions": [{"type": "key", "id": "keyboard", "actions": [
+                    {"type": "keyDown", "value": key}, {"type": "keyUp", "value": key}]}]})
+
+            press("\ue015")  # Down
+            assert script("return document.activeElement.hostname") == "music.youtube.com"
+            press("\ue013")  # Up
+            assert script("return document.activeElement === document.querySelector('input')")
+            press("\ue015")
+            press("\ue00c")  # Escape from the focused site
+            assert script("return document.activeElement === document.querySelector('input') && !document.activeElement.value")
+            assert script("return document.querySelectorAll('.pins a:not([hidden])').length") == 8
+            command("/element/" + field + "/value", {"text": "no-match-example"})
+            assert script("return !document.querySelector('.pins a:not([hidden])')")
+            assert script("document.querySelector('#clear').click(); return !document.querySelector('input').value && document.querySelector('#clear').hidden")
             assert script("return document.querySelectorAll('.pins a:not([hidden])').length") == 8
             assert command("/url") == extension_url
-            print("Native Firefox local new tab passed:", capabilities["capabilities"]["browserVersion"], "eight public pins, filter, Esc, theme, login, no remote resources")
+            print("Native Firefox local new tab passed:", capabilities["capabilities"]["browserVersion"], "eight pins, filter, keyboard, clear, theme, homepage, no remote resources")
         finally:
             if session:
                 try:

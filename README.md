@@ -2,9 +2,11 @@
 
 新标签页直接显示随扩展安装的八个常用网站、问候和日期。页面默认跟随 Firefox 明暗偏好，也能在右上角切换。支持桌面 Firefox 142+。
 
-输入时在本地筛选八个入口，按 ↓ 选择第一个匹配项，按 Esc 清空。提交搜索使用 Firefox 默认搜索引擎。点击「全部收藏」打开[一隅公开首页](https://zzp.moe/)，在网站展开完整列表。点击「登录」进入网站的身份验证入口，验证后回到同一首页。
+输入时在本地筛选八个入口。按 ↓ 选中第一个匹配项，按 ↑ 回到输入框，按 Esc 或点清空按钮恢复全部入口。在输入框按回车使用 Firefox 默认搜索引擎。
 
-常用网站来自打包时的公开收藏，随扩展版本更新。网站上的改动不会立即同步到新标签页。扩展没有后台脚本或主机权限。
+点击左上角「一隅」或下方「全部收藏」打开[一隅首页](https://zzp.moe/)。未登录时由网站引导验证，登录后可在首页展开完整收藏。
+
+常用网站随扩展版本更新。网站上的改动不会立即同步到新标签页。扩展没有后台脚本或主机权限。
 
 ## 安装与更新
 
@@ -32,7 +34,7 @@ pnpm zip
 
 临时调试：Firefox `about:debugging` →「此 Firefox」→「临时载入附加组件」→ 选择 `.output/firefox-mv3/manifest.json`。临时安装不验证正式签名和自动更新，重启后移除。
 
-原生测试需要 Mozilla Firefox 与 geckodriver，设置 `FIREFOX_BINARY`、`GECKODRIVER_BINARY` 后运行 `python3 scripts/test_firefox.py`。它使用独立临时配置文件，检查浏览器注册的新标签页实际显示本地页面，检查八个入口、筛选、主题和登录链接。CI 在 Linux、Mac、Windows 执行检查。
+原生测试需要 Mozilla Firefox 与 geckodriver，设置 `FIREFOX_BINARY`、`GECKODRIVER_BINARY` 后运行 `python3 scripts/test_firefox.py`。它使用独立临时配置文件，检查浏览器注册的新标签页实际显示本地页面，检查八个入口、筛选、主题和首页链接。CI 在 Linux、Mac、Windows 执行检查。
 
 代码推送只触发检查。签名和分发由 main 的手动工作流执行；正式升级另外使用真实旧签名包验证。
 

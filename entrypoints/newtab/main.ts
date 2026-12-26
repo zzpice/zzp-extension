@@ -38,23 +38,37 @@ welcome();
 document.addEventListener("visibilitychange", welcome);
 
 const input = document.querySelector("input")!;
-const pins = [...document.querySelectorAll<HTMLAnchorElement>(".pins a")];
+const clear = document.querySelector<HTMLButtonElement>("#clear")!;
+const sites = document.querySelector<HTMLElement>(".pins")!;
+const pins = [...sites.querySelectorAll("a")];
 const error = document.querySelector("p")!;
 function filter() {
   error.hidden = true;
+  clear.hidden = !input.value;
   const key = input.value.trim().toLowerCase();
   for (const pin of pins)
     pin.hidden = !(
       pin.textContent.toLowerCase().includes(key) || pin.hostname.includes(key)
     );
 }
+function resetSearch() {
+  input.value = "";
+  filter();
+  input.focus();
+}
+clear.onclick = resetSearch;
 input.oninput = filter;
+sites.onkeydown = (event) => {
+  if (event.isComposing) return;
+  if (event.key === "Escape") resetSearch();
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+    input.focus();
+  }
+};
 input.onkeydown = (event) => {
   if (event.isComposing) return;
-  if (event.key === "Escape") {
-    input.value = "";
-    filter();
-  }
+  if (event.key === "Escape") resetSearch();
   if (event.key === "ArrowDown") {
     event.preventDefault();
     pins.find((p) => !p.hidden)?.focus();
